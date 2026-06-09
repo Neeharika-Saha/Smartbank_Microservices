@@ -6,7 +6,7 @@ The system supports standard banking operations (deposits, withdrawals, fund tra
 
 ---
 
-## 🏛️ System Architecture Diagram
+## System Architecture Diagram
 
 ```
                  +-----------------------+
@@ -34,7 +34,7 @@ The system supports standard banking operations (deposits, withdrawals, fund tra
 
 ---
 
-## 🛠️ Microservices Directory & Port Map
+## Microservices Directory & Port Map
 
 | Port | Service Name | DB Schema | Key Responsibility / Feature |
 | :--- | :--- | :--- | :--- |
@@ -48,17 +48,17 @@ The system supports standard banking operations (deposits, withdrawals, fund tra
 
 ---
 
-## 🌟 Key Features Implemented
+## Key Features Implemented
 
 1. **Compensating Transactions (Saga Pattern)**: Ensures database consistency during inter-service fund transfers. If crediting the destination account fails, the system automatically reverses the debit from the source account.
 2. **Notification Hub (Gmail SMTP)**: Centralized notification engine inside the User Service sends actual real-time emails to clients when transactions happen, registrations succeed, or support inquiries are raised.
 3. **Forgot Password OTP Recovery**: Authenticated code generator sends a 6-digit verification code to the registered email for password recovery.
 4. **Admin Dashboard Controls**: Admins can block or activate bank accounts in real-time to immediately freeze credit/debit capabilities.
-5. **Customer Help Desk**: Front-end help desk allowing guests or users to submit tickets directly to support mailboxes (`sahaneeharika2@gmail.com`) with auto-receipt confirmations sent to users.
+5. **Customer Help Desk**: Front-end help desk allowing guests or users to submit tickets directly to support mailboxes with auto-receipt confirmations sent to users.
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - **Java 17**
@@ -82,8 +82,8 @@ Set up SMTP and Database credentials in the sub-services `src/main/resources/app
   ```properties
   spring.mail.host=smtp.gmail.com
   spring.mail.port=587
-  spring.mail.username=sahaneeharika2@gmail.com
-  spring.mail.password=qgzl pgka peah odlj
+  spring.mail.username=support_email_id
+  spring.mail.password=generated_16_characters_app_password
   spring.mail.properties.mail.smtp.auth=true
   spring.mail.properties.mail.smtp.starttls.enable=true
   ```
@@ -113,6 +113,6 @@ Open your browser at `http://localhost:5173`.
 
 ---
 
-## 🔒 Default Credentials
+## Default Credentials
 - **Admin Username**: `admin`
 - **Admin Password**: `admin123`
