@@ -8,6 +8,7 @@
 .eslintcache
 
 # IDE and System Files
+.metadata/
 .idea/
 .vscode/
 *.iml
