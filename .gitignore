@@ -1,0 +1,23 @@
+# Maven Build Outputs
+**/target/
+*.class
+
+# Node Modules and Frontend Builds
+**/node_modules/
+**/dist/
+.eslintcache
+
+# IDE and System Files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.DS_Store
+Thumbs.db
+
+# Word Temporary Files
+~$*.docx
