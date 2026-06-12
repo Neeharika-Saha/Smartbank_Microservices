@@ -55,14 +55,16 @@ const Sidebar = () => {
                         My Profile
                     </NavLink>
                 </li>
-                <li>
-                    <NavLink
-                        to="/help"
-                        style={({ isActive }) => getLinkStyle(isActive, false)}
-                    >
-                        Help & Support
-                    </NavLink>
-                </li>
+                {user.role !== 'ADMIN' && (
+                    <li>
+                        <NavLink
+                            to="/help"
+                            style={({ isActive }) => getLinkStyle(isActive, false)}
+                        >
+                            Help & Support
+                        </NavLink>
+                    </li>
+                )}
 
                 {user.role === 'ADMIN' && (
                     <li>

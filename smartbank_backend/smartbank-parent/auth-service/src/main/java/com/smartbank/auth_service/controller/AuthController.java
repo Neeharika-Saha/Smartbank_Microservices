@@ -18,7 +18,14 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    public String register(@Valid @RequestBody RegisterRequest request) {
+    public String register(
+            @RequestHeader(value = "X-User-Role", required = false) String loggedInRole,
+            @Valid @RequestBody RegisterRequest request) {
+        if (request.getRole() != null && "ADMIN".equalsIgnoreCase(request.getRole())) {
+            if (!"ADMIN".equals(loggedInRole)) {
+                throw new RuntimeException("Access Denied: Only ADMIN can register another ADMIN");
+            }
+        }
         return authService.register(request);
     }
 

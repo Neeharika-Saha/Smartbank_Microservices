@@ -32,10 +32,19 @@ public class AuthService {
             throw new IllegalArgumentException("Username is already taken: " + request.getUsername());
         }
 
+        Role userRole = Role.USER;
+        if (request.getRole() != null && !request.getRole().trim().isEmpty()) {
+            try {
+                userRole = Role.valueOf(request.getRole().toUpperCase());
+            } catch (IllegalArgumentException e) {
+                throw new IllegalArgumentException("Invalid role specified: " + request.getRole());
+            }
+        }
+
         User user = User.builder()
                 .username(request.getUsername())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(Role.USER)
+                .role(userRole)
                 .build();
 
         userRepository.save(user);

@@ -22,3 +22,10 @@ Thumbs.db
 
 # Word Temporary Files
 ~$*.docx
+
+# Runtime Logs and PIDs
+logs/
+running_pids.txt
+start_all.ps1
+
+
